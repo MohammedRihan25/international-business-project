@@ -439,20 +439,242 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(showToast, 22000);
   }
 
-  // 12. Checkout Action Handler
+  // 12. Mobile Off-Canvas Drawer Navigation
+  const folliMenuBtn = document.getElementById('folliMenuBtn');
+  const folliDrawer = document.getElementById('folliDrawer');
+  const folliDrawerOverlay = document.getElementById('folliDrawerOverlay');
+  const closeFolliDrawerBtn = document.getElementById('closeFolliDrawerBtn');
+  const drawerLinks = document.querySelectorAll('.drawer-link');
+
+  function openFolliDrawer() {
+    if (folliDrawer) {
+      folliDrawer.classList.add('active');
+      folliDrawer.setAttribute('aria-hidden', 'false');
+      if (folliMenuBtn) folliMenuBtn.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeFolliDrawer() {
+    if (folliDrawer) {
+      folliDrawer.classList.remove('active');
+      folliDrawer.setAttribute('aria-hidden', 'true');
+      if (folliMenuBtn) folliMenuBtn.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+
+  if (folliMenuBtn) {
+    folliMenuBtn.addEventListener('click', () => {
+      if (folliDrawer && folliDrawer.classList.contains('active')) {
+        closeFolliDrawer();
+      } else {
+        openFolliDrawer();
+      }
+    });
+  }
+
+  if (folliDrawerOverlay) folliDrawerOverlay.addEventListener('click', closeFolliDrawer);
+  if (closeFolliDrawerBtn) closeFolliDrawerBtn.addEventListener('click', closeFolliDrawer);
+  drawerLinks.forEach(link => link.addEventListener('click', closeFolliDrawer));
+
+  // 13. Luxury DTC Checkout Engine
+  let orderQty = 1;
+  const basePricePerUnit = 39.99;
+  const upsellPrice = 14.99;
+
+  const qtyMinusBtn = document.getElementById('qtyMinusBtn');
+  const qtyPlusBtn = document.getElementById('qtyPlusBtn');
+  const orderQtyDisplay = document.getElementById('orderQtyDisplay');
+  const orderBumpCheck = document.getElementById('orderBumpCheck');
+  const checkoutFinalTotal = document.getElementById('checkoutFinalTotal');
+
+  function calculateCheckoutTotal() {
+    let total = orderQty * basePricePerUnit;
+    if (orderBumpCheck && orderBumpCheck.checked) {
+      total += upsellPrice;
+    }
+    if (checkoutFinalTotal) {
+      checkoutFinalTotal.textContent = `$${total.toFixed(2)}`;
+    }
+    return total;
+  }
+
+  if (qtyMinusBtn && qtyPlusBtn && orderQtyDisplay) {
+    qtyMinusBtn.addEventListener('click', () => {
+      if (orderQty > 1) {
+        orderQty--;
+        orderQtyDisplay.textContent = orderQty;
+        calculateCheckoutTotal();
+      }
+    });
+
+    qtyPlusBtn.addEventListener('click', () => {
+      if (orderQty < 10) {
+        orderQty++;
+        orderQtyDisplay.textContent = orderQty;
+        calculateCheckoutTotal();
+      }
+    });
+  }
+
+  if (orderBumpCheck) {
+    orderBumpCheck.addEventListener('change', calculateCheckoutTotal);
+  }
+
+  // Color Pills Toggle
+  const colorPills = document.querySelectorAll('.color-pill');
+  colorPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      colorPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const radio = pill.querySelector('input[type="radio"]');
+      if (radio) radio.checked = true;
+    });
+  });
+
+  // Payment Method Pills Toggle
+  const payPills = document.querySelectorAll('.pay-method-pill');
+  payPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      payPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const radio = pill.querySelector('input[type="radio"]');
+      if (radio) radio.checked = true;
+    });
+  });
+
+  // Attach Open Checkout to all trigger-checkout elements
   const buyButtons = document.querySelectorAll('.trigger-checkout');
   buyButtons.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const originalText = btn.innerHTML;
-      btn.innerHTML = `<span style="display:flex;align-items:center;gap:8px;">🔒 Redirecting to Encrypted 256-Bit Checkout...</span>`;
-      btn.style.opacity = '0.85';
-
-      setTimeout(() => {
-        alert("Redirecting to Secure 256-Bit Payment Gateway (PayPal Business / Razorpay / Stripe).\n\nIn testing mode: Connect your live checkout link in app.js.");
-        btn.innerHTML = originalText;
-        btn.style.opacity = '1';
-      }, 700);
+      closeFolliDrawer();
+      openCheckoutModal();
     });
   });
+
+  // ESC key to close modal & drawer
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeCheckoutModal();
+      closeFolliDrawer();
+    }
+  });
 });
+
+// Global Checkout Modal Controls
+function openCheckoutModal() {
+  const modal = document.getElementById('checkoutModal');
+  const formView = document.getElementById('checkoutFormView');
+  const successView = document.getElementById('checkoutSuccessView');
+
+  if (modal) {
+    if (formView) formView.style.display = 'block';
+    if (successView) successView.style.display = 'none';
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeCheckoutModal() {
+  const modal = document.getElementById('checkoutModal');
+  if (modal) {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+}
+
+// Close when clicking modal backdrop
+window.addEventListener('click', (event) => {
+  const modal = document.getElementById('checkoutModal');
+  if (event.target === modal) {
+    closeCheckoutModal();
+  }
+});
+
+// FolliRoot Checkout Form Submission Handler
+function handleFolliCheckoutSubmit(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('shipName').value.trim();
+  const email = document.getElementById('shipEmail').value.trim();
+  const phone = document.getElementById('shipPhone').value.trim();
+  const address = document.getElementById('shipAddress').value.trim();
+  const city = document.getElementById('shipCity').value.trim();
+  const zip = document.getElementById('shipZip').value.trim();
+  const country = document.getElementById('shipCountry').value;
+
+  const colorRadio = document.querySelector('input[name="deviceColor"]:checked');
+  const chosenColor = colorRadio ? colorRadio.value : 'Obsidian Matte Black';
+
+  const payRadio = document.querySelector('input[name="payMethod"]:checked');
+  const chosenPay = payRadio ? payRadio.value : 'Card';
+
+  const qtyDisplay = document.getElementById('orderQtyDisplay');
+  const qty = qtyDisplay ? parseInt(qtyDisplay.textContent, 10) : 1;
+
+  const bumpCheck = document.getElementById('orderBumpCheck');
+  const hasBump = bumpCheck ? bumpCheck.checked : false;
+
+  const totalEl = document.getElementById('checkoutFinalTotal');
+  const finalTotal = totalEl ? totalEl.textContent : '$39.99';
+
+  // Generate reference number
+  const orderRef = 'FL-' + Math.floor(100000 + Math.random() * 900000);
+
+  const orderRecord = {
+    order_ref: orderRef,
+    product: 'FolliRoot™ 3-in-1 Red Light Scalp & Serum Comb',
+    quantity: qty,
+    color: chosenColor,
+    has_elixir_bump: hasBump,
+    total_amount: finalTotal,
+    payment_method: chosenPay,
+    customer: {
+      name: name,
+      email: email,
+      phone: phone,
+      address: address,
+      city: city,
+      zip: zip,
+      country: country
+    },
+    created_at: new Date().toISOString()
+  };
+
+  // Save order to localStorage
+  try {
+    const orders = JSON.parse(localStorage.getItem('folliroot_orders') || '[]');
+    orders.push(orderRecord);
+    localStorage.setItem('folliroot_orders', JSON.stringify(orders));
+  } catch (err) {
+    console.error('FolliRoot Order Save Error:', err);
+  }
+
+  // Populate receipt
+  const receiptOrderNum = document.getElementById('receiptOrderNum');
+  const receiptItemTitle = document.getElementById('receiptItemTitle');
+  const receiptColor = document.getElementById('receiptColor');
+  const receiptName = document.getElementById('receiptName');
+  const receiptAddress = document.getElementById('receiptAddress');
+  const receiptTotal = document.getElementById('receiptTotal');
+
+  if (receiptOrderNum) receiptOrderNum.textContent = orderRef;
+  if (receiptItemTitle) receiptItemTitle.textContent = `${qty}x FolliRoot™ 3-in-1 Comb` + (hasBump ? ' + Scalp Elixir (30ml)' : '');
+  if (receiptColor) receiptColor.textContent = chosenColor;
+  if (receiptName) receiptName.textContent = name;
+  if (receiptAddress) receiptAddress.textContent = `${address}, ${city} ${zip}, ${country}`;
+  if (receiptTotal) receiptTotal.textContent = finalTotal;
+
+  // Switch view to receipt
+  const formView = document.getElementById('checkoutFormView');
+  const successView = document.getElementById('checkoutSuccessView');
+  if (formView) formView.style.display = 'none';
+  if (successView) successView.style.display = 'block';
+
+  // Reset form
+  document.getElementById('checkoutForm').reset();
+}

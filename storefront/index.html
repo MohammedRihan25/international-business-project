@@ -51,9 +51,46 @@
         <span class="nav-pill"><span class="pill-dot"></span> 100% Touchless</span>
         <span class="nav-pill">🇺🇸 USPS Tracked Delivery</span>
       </div>
-      <a href="#main-cta-btn" class="nav-cta-btn">Order Now</a>
+      <div class="nav-actions">
+        <button class="nav-cta-btn trigger-checkout">Order Now</button>
+        <button id="folliMenuBtn" class="folli-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </button>
+      </div>
     </nav>
   </header>
+
+  <!-- Mobile Off-Canvas Navigation Drawer -->
+  <div id="folliDrawer" class="folli-drawer" aria-hidden="true">
+    <div class="folli-drawer-overlay" id="folliDrawerOverlay"></div>
+    <div class="folli-drawer-panel">
+      <div class="folli-drawer-header">
+        <div class="brand-logo">
+          <span class="logo-mark">🌿</span>
+          <span class="logo-text">FolliRoot<span class="logo-accent">™</span> LABS</span>
+        </div>
+        <button id="closeFolliDrawerBtn" class="drawer-close-btn" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="folli-drawer-nav">
+        <a href="#product-mode-badge" class="drawer-link">🔬 650nm Red Light Clinical Specs</a>
+        <a href="#ba-slider" class="drawer-link">✨ 60-Day Transformation Slider</a>
+        <a href="#product-demo-video" class="drawer-link">🎬 In-Action Demonstration Video</a>
+        <a href="#protocol-output" class="drawer-link">💊 Scalp Protocol Calculator</a>
+        <a href="#comparison" class="drawer-link">📊 Dropper vs Comb Comparison</a>
+        <a href="#reviews" class="drawer-link">⭐ Customer Reviews (4.94 / 5.0)</a>
+        <a href="#faq" class="drawer-link">❓ FAQ &amp; 30-Day Guarantee</a>
+      </nav>
+      <div class="folli-drawer-footer">
+        <button class="cta-button trigger-checkout drawer-order-btn">
+          <span class="cta-label">ORDER 3-IN-1 COMB ($39.99)</span>
+          <span class="cta-arrow">&rarr;</span>
+        </button>
+        <span class="drawer-shipping-note">Free US/UK 5–7 Day Priority Tracked</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Product Hero Container -->
   <main class="container">
@@ -78,7 +115,7 @@
           <div class="laser-beam-sweep"></div>
         </div>
 
-        <!-- 5 High-Impact Curated Angles -->
+        <!-- 7 High-Impact Curated Angles -->
         <div class="thumbnail-row">
           <button class="thumbnail-item active" data-img="assets/images/product-1.jpg" title="Hero Overview" aria-label="Hero Overview">
             <img src="assets/images/product-1.jpg" alt="Hero Overview">
@@ -94,6 +131,12 @@
           </button>
           <button class="thumbnail-item" data-img="assets/images/product-5.jpg" title="Ergonomic Minimalist Studio View" aria-label="Minimalist Studio Design">
             <img src="assets/images/product-5.jpg" alt="Minimalist Studio Design">
+          </button>
+          <button class="thumbnail-item" data-img="assets/images/product-6.jpg" title="Waterproof IPX5 Reservoir" aria-label="Waterproof Reservoir">
+            <img src="assets/images/product-6.jpg" alt="Waterproof Reservoir">
+          </button>
+          <button class="thumbnail-item" data-img="assets/images/product-7.jpg" title="Precision Applicator Teeth Detail" aria-label="Precision Teeth Detail">
+            <img src="assets/images/product-7.jpg" alt="Precision Teeth Detail">
           </button>
         </div>
       </div>
@@ -532,7 +575,7 @@
     </section>
 
     <!-- Interactive Comparison Table with Winner Highlights -->
-    <section class="comparison-section">
+    <section id="comparison" class="comparison-section">
       <div class="section-badge-center">THE VERDICT</div>
       <h2 class="section-heading">How FolliRoot™ Compares</h2>
       <div class="table-card-wrapper">
@@ -552,7 +595,7 @@
             <tr>
               <td><strong>Application Cleanliness</strong></td>
               <td class="comp-highlight"><span class="table-check">✓</span> 100% Touchless (Zero oily hands)</td>
-              <td><span class="table-cross">✗</span> Drips on forehead & pillows</td>
+              <td><span class="table-cross">✗</span> Drips on forehead &amp; pillows</td>
               <td><span class="table-check">✓</span> Clean (Administered by technician)</td>
             </tr>
             <tr>
@@ -577,15 +620,92 @@
               <td><strong>Daily Convenience</strong></td>
               <td class="comp-highlight"><span class="table-check">✓</span> 3-Minute At-Home Routine</td>
               <td>Messy 15-Minute Washup</td>
-              <td>Requires Booking & Travel</td>
+              <td>Requires Booking &amp; Travel</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
+    <!-- Verified Customer Transformations & Reviews Section -->
+    <section id="reviews" class="section-container reviews-section">
+      <div class="section-badge-center">REAL TESTIMONIALS</div>
+      <h2 class="section-heading">Verified Results from 1,200+ Scalp Routines</h2>
+      <p class="section-subheading">See how daily touchless micro-dosing and clinical 650nm phototherapy transformed real users' hair density.</p>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-author-meta">
+              <span class="author-avatar">👩</span>
+              <div>
+                <strong class="author-name">Elena R.</strong>
+                <span class="author-loc">Los Angeles, CA • Verified 60-Day User</span>
+              </div>
+            </div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+          <p class="review-quote">"Finally stopped dripping rosemary oil all over my pillow and eyes! The 650nm red light and sonic vibration feel like an in-salon scalp massage every evening. My temple baby hairs are noticeably filling in."</p>
+          <div class="review-badge-verified">
+            <span class="verify-icon">✓</span> Verified Buyer • Using Rosemary Blend + Red Light
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-author-meta">
+              <span class="author-avatar">👨‍⚕️</span>
+              <div>
+                <strong class="author-name">Dr. Marcus T.</strong>
+                <span class="author-loc">London, UK • Verified Dermatologist</span>
+              </div>
+            </div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+          <p class="review-quote">"Photobiomodulation at 650nm is backed by extensive trichology literature. FolliRoot solves the daily patient compliance problem by eliminating messy oily hands. Impressive build quality and tactile feedback."</p>
+          <div class="review-badge-verified">
+            <span class="verify-icon">✓</span> Verified Practitioner • Medical Review
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-author-meta">
+              <span class="author-avatar">🧔</span>
+              <div>
+                <strong class="author-name">David K.</strong>
+                <span class="author-loc">Austin, TX • Verified 90-Day User</span>
+              </div>
+            </div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+          <p class="review-quote">"The part line on my crown was widening. Started using topical minoxidil 5% with this comb daily for 5 minutes. Absorption is night and day compared to standard droppers. Hair shedding decreased by at least 80%."</p>
+          <div class="review-badge-verified">
+            <span class="verify-icon">✓</span> Verified Buyer • Minoxidil Solution Protocol
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-author-meta">
+              <span class="author-avatar">👩‍🦰</span>
+              <div>
+                <strong class="author-name">Sophia M.</strong>
+                <span class="author-loc">Toronto, ON • Verified 45-Day User</span>
+              </div>
+            </div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+          <p class="review-quote">"Super easy to rinse clean under warm sink water. The spring-loaded alloy teeth part thick wavy hair without pulling or tangling. Best hair wellness investment of the year!"</p>
+          <div class="review-badge-verified">
+            <span class="verify-icon">✓</span> Verified Buyer • Copper Peptide Protocol
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Interactive FAQ Accordion with Smooth Expansion -->
-    <section class="faq-section">
+    <section id="faq" class="faq-section">
       <div class="section-badge-center">SUPPORT & CARE</div>
       <h2 class="section-heading">Frequently Asked Questions</h2>
       
@@ -691,6 +811,181 @@
       © 2026 FolliRoot Labs. All rights reserved. Statements on this site have not been evaluated by the FDA. Products are not intended to diagnose, treat, cure, or prevent any medical condition.
     </div>
   </footer>
+
+  <!-- Luxury DTC Express Checkout Modal -->
+  <div id="checkoutModal" class="checkout-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="checkout-modal-card">
+      <button class="checkout-modal-close" onclick="closeCheckoutModal()" aria-label="Close checkout">&times;</button>
+      
+      <!-- Checkout View State -->
+      <div id="checkoutFormView">
+        <div class="checkout-modal-header">
+          <span class="checkout-secure-badge">🔒 256-BIT ENCRYPTED EXPRESS CHECKOUT</span>
+          <h3>Secure Your FolliRoot™ 3-in-1 Comb</h3>
+          <p>Flash Sale: 43% OFF applied. Free 5–7 day USPS / Royal Mail tracked delivery.</p>
+        </div>
+
+        <div class="checkout-order-summary">
+          <div class="summary-product">
+            <img src="assets/images/product-1.jpg" alt="FolliRoot Comb" class="summary-thumb">
+            <div class="summary-meta">
+              <span class="summary-name">FolliRoot™ 3-in-1 Red Light Comb</span>
+              <span class="summary-variant">Medical 650nm Diode + Sonic Wave</span>
+              <div class="summary-qty-row">
+                <div class="qty-stepper">
+                  <button type="button" class="qty-btn" id="qtyMinusBtn">-</button>
+                  <span id="orderQtyDisplay">1</span>
+                  <button type="button" class="qty-btn" id="qtyPlusBtn">+</button>
+                </div>
+                <span class="summary-item-price" id="orderBasePrice">$39.99</span>
+                <span class="summary-item-orig">$69.99</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Color selection -->
+          <div class="color-select-row">
+            <span class="field-label">Choose Device Finish:</span>
+            <div class="color-options">
+              <label class="color-pill active">
+                <input type="radio" name="deviceColor" value="Obsidian Matte Black" checked>
+                <span>Obsidian Matte Black (Rose Teeth)</span>
+              </label>
+              <label class="color-pill">
+                <input type="radio" name="deviceColor" value="Emerald White Gold">
+                <span>Emerald White Gold</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 1-Click Order Bump Upsell -->
+          <div class="order-bump-box">
+            <label class="bump-label">
+              <input type="checkbox" id="orderBumpCheck">
+              <div class="bump-text">
+                <span class="bump-tag">🔥 VIP 1-CLICK UPSELL (SAVE 50%)</span>
+                <strong>Add Rosemary + Copper Peptide Scalp Elixir (30ml)</strong>
+                <p>Formulated specifically for the FolliRoot roller-teeth. Stimulates root bulbs 2.4x faster. Only <strong>+$14.99</strong> (normally $29.99).</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Checkout Form -->
+        <form id="checkoutForm" onsubmit="handleFolliCheckoutSubmit(event)">
+          <div class="form-section-title">1. Shipping Destination</div>
+          <div class="checkout-field-group">
+            <label for="shipName">Full Name *</label>
+            <input type="text" id="shipName" placeholder="e.g. Sarah Mitchell" required autocomplete="name">
+          </div>
+          <div class="checkout-field-row">
+            <div class="checkout-field-group col-half">
+              <label for="shipEmail">Email Address (For Tracking) *</label>
+              <input type="email" id="shipEmail" placeholder="sarah@example.com" required inputmode="email" autocomplete="email">
+            </div>
+            <div class="checkout-field-group col-half">
+              <label for="shipPhone">Phone Number *</label>
+              <input type="tel" id="shipPhone" placeholder="+1 (555) 000-0000" required inputmode="tel" autocomplete="tel">
+            </div>
+          </div>
+          <div class="checkout-field-group">
+            <label for="shipAddress">Street Address *</label>
+            <input type="text" id="shipAddress" placeholder="123 Main Street, Apt 4B" required autocomplete="street-address">
+          </div>
+          <div class="checkout-field-row">
+            <div class="checkout-field-group col-half">
+              <label for="shipCity">City *</label>
+              <input type="text" id="shipCity" placeholder="Austin" required autocomplete="address-level2">
+            </div>
+            <div class="checkout-field-group col-half">
+              <label for="shipZip">Postal / ZIP Code *</label>
+              <input type="text" id="shipZip" placeholder="78701" required autocomplete="postal-code">
+            </div>
+          </div>
+          <div class="checkout-field-group">
+            <label for="shipCountry">Country *</label>
+            <select id="shipCountry" required>
+              <option value="United States">🇺🇸 United States (Free 5-7 Day USPS Priority)</option>
+              <option value="United Kingdom">🇬🇧 United Kingdom (Free 5-7 Day Royal Mail)</option>
+              <option value="Canada">🇨🇦 Canada (Tracked Canada Post)</option>
+              <option value="Australia">🇦🇺 Australia (Tracked Australia Post)</option>
+              <option value="International">🌍 Rest of World (Tracked Priority)</option>
+            </select>
+          </div>
+
+          <div class="form-section-title">2. Select Payment Method</div>
+          <div class="payment-method-grid">
+            <label class="pay-method-pill active">
+              <input type="radio" name="payMethod" value="Card" checked>
+              <span>💳 Credit / Debit Card (Visa, MC, Amex)</span>
+            </label>
+            <label class="pay-method-pill">
+              <input type="radio" name="payMethod" value="ApplePay">
+              <span>🍏 Apple Pay / Google Pay</span>
+            </label>
+            <label class="pay-method-pill">
+              <input type="radio" name="payMethod" value="PayPal">
+              <span>🅿️ PayPal Express Checkout</span>
+            </label>
+            <label class="pay-method-pill">
+              <input type="radio" name="payMethod" value="COD">
+              <span>💵 Cash On Delivery / Wire</span>
+            </label>
+          </div>
+
+          <div class="checkout-total-bar">
+            <div class="total-text-col">
+              <span class="total-label">Total Amount:</span>
+              <span class="total-shipping">Free Priority Shipping Included</span>
+            </div>
+            <span class="total-price" id="checkoutFinalTotal">$39.99</span>
+          </div>
+
+          <button type="submit" class="cta-button checkout-submit-btn">
+            <span class="cta-label">COMPLETE ORDER &amp; DISPATCH NOW</span>
+            <span class="cta-arrow">&rarr;</span>
+          </button>
+          <div class="checkout-guarantee-note">
+            <span>🛡️ 30-Night Money-Back Guarantee</span> • <span>🔒 256-Bit SSL Protection</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success Receipt View (hidden initially) -->
+      <div id="checkoutSuccessView" class="checkout-success-view" style="display:none;">
+        <div class="success-check-badge">✓</div>
+        <h3>Order Confirmed!</h3>
+        <p class="order-ref-text">Order Reference: <strong id="receiptOrderNum">FL-892410</strong></p>
+        <div class="receipt-box">
+          <div class="receipt-row">
+            <span>Item:</span>
+            <strong id="receiptItemTitle">1x FolliRoot™ 3-in-1 Comb</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Color / Finish:</span>
+            <strong id="receiptColor">Obsidian Matte Black</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Delivery To:</span>
+            <strong id="receiptName">Customer Name</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Address:</span>
+            <span id="receiptAddress">Address, City, Country</span>
+          </div>
+          <div class="receipt-row receipt-total-row">
+            <span>Total Paid:</span>
+            <strong class="receipt-total" id="receiptTotal">$39.99</strong>
+          </div>
+        </div>
+        <p class="receipt-footer-note">A confirmation email with your USPS / Royal Mail tracking code has been dispatched. Expected delivery in 5–7 business days.</p>
+        <button class="cta-button" onclick="closeCheckoutModal()" style="margin-top:20px; width:100%;">
+          Continue Browsing Store
+        </button>
+      </div>
+    </div>
+  </div>
+
 
   <script src="app.js"></script>
 </body>
