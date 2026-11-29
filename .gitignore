@@ -8,8 +8,15 @@ node_modules/
 __pycache__/
 *.pyc
 .env
+automation/.env
+automation/linkedin_profile_data/
+automation/tasks_queue.json
+automation/temp_voice/
+*.csv
 .netlify/
 
 # Separate projects
 agency-launch/
 sellbird/
+automation/debug_screens/
+automation/temp_audio/

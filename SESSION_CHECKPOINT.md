@@ -1,5 +1,5 @@
 # SESSION CHECKPOINT
-**Last Saved:** November 27, 2026 | 23:32 IST  
+**Last Saved:** November 29, 2026 | 15:08 IST  
 **Project:** Global Dropship HQ (FolliRoot™ Labs) & ApexLeads AI  
 **Location:** C:\Users\muham\Documents\jarvis\job-hunter  
 **GitHub Repository:** https://github.com/MohammedRihan25/international-business-project.git  
@@ -8,36 +8,40 @@
 
 ### 🏆 Current Completed State:
 
-1. **FolliRoot™ Labs (Luxury DTC Scalp Care Architecture) — Live & Deployed:**
-   - **Production URLs:**
-     * Primary GitHub Pages: `https://mohammedrihan25.github.io/international-business-project/` (100% live with global SSL, zero build limits)
-     * Netlify Mirror: `https://folliroot-labs.netlify.app/` (Serving live traffic on operational credits)
-   - **Ultra-Luxury Obsidian Dark Redesign:** Converted entire storefront to deep space obsidian (`#06090F`), frosted glassmorphic cards (`rgba(15, 23, 42, 0.75)`), glowing 650nm crimson ambient rings, and Apple Pro level typography.
-   - **Curated 5-Angle High-Conversion Gallery:** Removed all supplier video frames containing awkward translated subtitles. Replaced with 5 clean, high-resolution original studio angles (Overview Infographic, Glowing Ring Stand, In-Hand Red Light, Dispenser Stand, Minimalist Studio View).
-   - **Mobile-First Layout Perfection:** Scaled down oversized hero imagery (330px max-height), compact touchable 52px thumbnails, eliminated line collisions on 650nm laser depth markers, adapted Before/After reveal badges to prevent clipping on 390px screens, transformed protocol calculator output into spacious stacked cards, and added 120px bottom clearance to prevent the sticky checkout bar from overlapping content.
-   - **4 Interactive Animatory Modules:**
-     * *650nm Laser Depth Penetration & Scalp Anatomy Simulator:* Shows Epidermis (0mm) vs Dermis (4mm root bulb) with animated red laser beam arrays and localized bloodflow perfusion.
-     * *Interactive Before/After Transformation Slider:* Draggable split-screen reveal with laser dividing handle (`◀ ▶`) comparing Day 1 baseline dormant roots vs Day 60 clinical density.
-     * *Interactive Precision Scalp Protocol & Dosage Calculator:* 2-step dynamic matrix calculating custom dosage, mode, and activation timeline with illuminated CTA.
-     * *Apple-Style 3D Gyro/Tilt Perspective:* Physics-based 3D card tilt and specular glare tracking cursor movement on hero product podium and feature cards.
-   - **Unit Economics:** SKU `CJYD202048201AZ`, $13.95 landed cost, $39.99 selling price, ~$21.38 net cash profit per order (54% net margin).
-   - **Compliance:** 5 turnkey legal pages in `/storefront/legal` (Privacy, Terms, Shipping, Refund, Contact).
+1. **LinkedIn Profile & Live Operations (100% Real-Time & Active):**
+   - **Target Profile:** `https://www.linkedin.com/in/mdrihan25/` (Profile slug: `mdrihan25`).
+   - **Session Authentication:** Persistent Chromium profile injected with user's valid `li_at` session cookie.
+   - **Headline & Positioning:** Updated live to:
+     `Founder @ ApexLeads AI | Building B2B Outbound Pipelines for Agencies & SaaS | 500 Verified Decision-Maker Leads + Custom Sequences in 72h`
+   - **Banner:** High-converting custom ApexLeads AI branding.
+   - **Live Launch Post Engagement:**
+     * Post URL: `https://www.linkedin.com/feed/update/urn:li:ugcPost:7532098173046018048/`
+     * Onkar Jagtap's comment reply submitted live via automated browser, confirmed live on LinkedIn servers (133 post impressions, 20 reply impressions).
+   - **Website Added to Profile:**
+     * Added `https://mohammedrihan25.github.io/apexleads-ai/` directly into LinkedIn Contact Info (`Edit contact info` -> Website).
+     * Verified live and visual proof stored in `automation/debug_screens/FINAL_WEBSITE_CONFIRMED.png`.
 
-2. **ApexLeads AI High-Ticket Agency Deployed:**
-   - **LinkedIn Profile Live:** Headline, banner, and experience entry (Founder & Head of Growth @ ApexLeads AI) configured on `linkedin.com/in/md-rihan-1b6323452/`.
-   - **Live B2B Storefront:** `https://mohammedrihan25.github.io/apexleads-ai/` with interactive sample sheet and 60-second intake modal.
-   - **Autonomous Engine (`lead_engine.py`):** OpenStreetMap + Nominatim scraping, live DNS MX-record validation, and AI icebreaker generation.
-   - **Sellbird v0.5.0:** Configured in `sellbird/.venv` as global MCP server with Playwright Chromium engine.
+2. **Jarvis Autonomous Mobile Dispatch & Laptop Automation:**
+   - **Telegram Daemon (`assistant_bot.py`):** Running live in background (`task-426`) connected to bot `@Rihan_assist_bot` (`chat_id=5873358900`).
+   - **Dual-Engine Voice Pipeline:** Upgraded with Google Gemini multimodal audio transcription fallback.
+   - **Real-Time Push Notifications:** Real-time push dispatched to founder's Telegram whenever laptop tasks finish.
+
+3. **FolliRoot™ Labs (Luxury DTC Scalp Care Architecture) — Live & Deployed:**
+   - **Production URLs:**
+     * Primary GitHub Pages: `https://mohammedrihan25.github.io/international-business-project/`
+     * Netlify Mirror: `https://folliroot-labs.netlify.app/`
+   - **Unit Economics:** SKU `CJYD202048201AZ`, $13.95 landed cost, $39.99 selling price, ~$21.38 net cash profit per order (54% net margin).
 
 ---
 
-### 🎯 Prioritized Next Actions on Resume (Tomorrow):
+### 🎯 Prioritized Next Actions on Resume:
 
-1. **Execute Free 15-Lead Sample Outreach (ApexLeads AI):**
-   - Search `Founder Digital Marketing Agency` (Location: US / UK) on LinkedIn.
-   - Send the copy-paste value-first DM to 5–10 founders to book initial $397 pipeline client.
-2. **Add LinkedIn Custom Action Link:**
-   - Add Custom Button / Link `https://mohammedrihan25.github.io/apexleads-ai/` to profile header ("View Sample Lead Sheet ↗").
+1. **Check Live Updates on LinkedIn:**
+   - Founder can refresh `https://www.linkedin.com/in/mdrihan25/` and click "Contact info" to see `mohammedrihan25.github.io` live.
+   - Check post `https://www.linkedin.com/feed/update/urn:li:ugcPost:7532098173046018048/` to see the live author reply to Onkar Jagtap.
+2. **Execute Free 15-Lead Sample Outreach (ApexLeads AI):**
+   - Use `lead_engine.py` to pull verified B2B marketing agency decision-makers across US/UK.
+   - Dispatch copy-paste value-first DMs to 5–10 agency founders.
 3. **Payment Rails Activation:**
    - Set up Wise / Payoneer to unlock US ACH bank details for receiving $397 payments with zero holds.
 4. **PayPal Business KYC Submission (FolliRoot):**
